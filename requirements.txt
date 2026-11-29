@@ -9,3 +9,6 @@ bcrypt
 email-validator
 httpx
 pytest
+bcrypt
+email-validator
+python-jose[cryptography]

@@ -246,3 +246,100 @@ def get_my_profile(
 ):
 
     return current_user
+
+# ----------------------------------
+# FORGOT PASSWORD / RESET PASSWORD
+# ----------------------------------
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    reset_token: str
+    new_password: str = Field(min_length=8)
+
+
+def create_password_reset_token(user_id: int) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+
+    payload = {
+        "sub": str(user_id),
+        "purpose": "password_reset",
+        "exp": expire
+    }
+
+    return jwt.encode(
+        payload,
+        SECRET_KEY,
+        algorithm=ALGORITHM
+    )
+
+
+@router.post("/forgot-password")
+def forgot_password(
+    request: ForgotPasswordRequest,
+    session: Session = Depends(get_session)
+):
+    user = session.exec(
+        select(User).where(User.email == request.email)
+    ).first()
+
+    if not user:
+        return {
+            "message": "If the account exists, a reset link has been generated."
+        }
+
+    reset_token = create_password_reset_token(user.id)
+
+    return {
+        "message": "Password reset token generated. Valid for 15 minutes.",
+        "reset_token": reset_token
+    }
+
+
+@router.post("/reset-password")
+def reset_password(
+    request: ResetPasswordRequest,
+    session: Session = Depends(get_session)
+):
+    try:
+        payload = jwt.decode(
+            request.reset_token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+
+        if payload.get("purpose") != "password_reset":
+            raise HTTPException(
+                status_code=400,
+                detail="Invalid password reset token"
+            )
+
+        user_id = int(payload.get("sub"))
+
+    except (JWTError, TypeError, ValueError):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or expired password reset token"
+        )
+
+    user = session.exec(
+        select(User).where(User.id == user_id)
+    ).first()
+
+    if not user or not user.is_active:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid password reset token"
+        )
+
+    user.hashed_password = hash_password(request.new_password)
+
+    session.add(user)
+    session.commit()
+
+    return {
+        "message": "Password reset successfully. Please login with your new password."
+    }
+

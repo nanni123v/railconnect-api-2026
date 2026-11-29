@@ -105,3 +105,54 @@ Use a strong secret key and keep real environment variables private.
 ## Repository
 
 https://github.com/nanni123v/railconnect-api-2026
+
+---
+
+# Project Screenshots
+
+The following screenshots demonstrate the working features of the RailConnect Railway Booking Backend.
+
+## 1. API Documentation
+
+FastAPI Swagger UI showing available API endpoints.
+
+![API Documentation](c:\Users\dell\OneDrive\Pictures\Screenshots\Screenshot 2026-11-30 022354.png)
+(![alt text](<Screenshot 2026-11-30 022553.png>))
+(![alt text](<Screenshot 2026-11-29 142721-1.png>))
+
+## 2. User Authentication
+
+User registration and login APIs with JWT authentication.
+
+![User Authentication](c:\Users\dell\OneDrive\Pictures\Screenshots\Screenshot 2026-11-30 022714.png)
+(![alt text](<Screenshot 2026-11-30 022834.png>))
+
+## 3. Admin Train Management
+
+Admin adding and managing railway train details.
+
+![Train Management](c:\Users\dell\OneDrive\Pictures\Screenshots\Screenshot 2026-11-30 022940.png)
+
+## 4. Train Search
+
+Searching trains by source, destination and journey date.
+
+![Train Search](c:\Users\dell\OneDrive\Pictures\Screenshots\Screenshot 2026-11-30 023120.png)
+
+## 5. Ticket Booking
+
+Successful ticket booking with a unique PNR.
+
+![Ticket Booking]![alt text](<Screenshot 2026-11-30 024709.png>)
+
+## 6. Ticket Cancellation
+
+Successful cancellation and seat restoration.
+
+![Ticket Cancellation]![alt text](<Screenshot 2026-11-30 024814.png>)
+
+## 7. Automated Testing
+
+Pytest results showing successful automated API tests.
+
+![alt text](<Screenshot 2026-11-30 023320.png>)

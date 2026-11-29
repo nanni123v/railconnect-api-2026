@@ -238,3 +238,28 @@ Project: RailConnect – Railway Booking Backend
 Framework: FastAPI
 Language: Python
 Database: SQLite
+
+##13. Screenshots
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 023320" src="https://github.com/user-attachments/assets/5eb1edfd-98ad-4144-81a2-90ceabf1839d" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 025342" src="https://github.com/user-attachments/assets/e4071086-8952-455f-a0c8-d64b44170069" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 024709" src="https://github.com/user-attachments/assets/1e2b4d9c-4b2f-4ba0-b97d-d29c547ecb7c" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 024814" src="https://github.com/user-attachments/assets/c1c81d86-0a88-4aab-ac53-7a0b8f6b1809" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 024814" src="https://github.com/user-attachments/assets/422a1fb8-0ee4-41a0-9049-8d74ecdef6d2" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 024709" src="https://github.com/user-attachments/assets/f4d928a7-e928-403d-b2c1-807e39081916" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 023120" src="https://github.com/user-attachments/assets/71f1dc06-7b29-4cbe-970e-10c24eb35da5" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022940" src="https://github.com/user-attachments/assets/d4fa70e1-cf4c-4ce1-9404-ae0de1bde47e" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022834" src="https://github.com/user-attachments/assets/19037fe7-0b03-4755-b2eb-7ed09fb49a4c" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022714" src="https://github.com/user-attachments/assets/ce660
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 023320" src="https://github.com/user-attachments/assets/5ef3efe8-712c-466e-a8b9-faaefcfc1d47" />
+ac8-5b0e-4710-ac85-4bea086fcc79" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022607" src="https://github.com/user-attachments/assets/59f3e36a-ebd8-4500-ace1-d5e8b0cbbcd8" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022553" src="https://github.com/user-attachments/assets/0ab20f63-1581-492a-a772-54fbc86ad12b" />
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022354" src="https://github.com/user-attachments/assets/cf31f3af-48e4-4b88-b6da-b0194dedf66f" />
+
+
+<img width="1920" height="1080" alt="Screenshot 2026-11-30 022843" src="https://github.com/user-attachments/assets/2d4431a1-9b81-4ec8-8997-2c63ffb45a1d" />
+
+
+
+
+

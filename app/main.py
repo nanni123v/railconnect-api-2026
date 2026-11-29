@@ -1,10 +1,29 @@
 
 from datetime import date
+from fastapi import Depends
+from sqlmodel import Session
+
+from app.database import get_session
 
 from fastapi import FastAPI, HTTPException, Query, status
 from pydantic import BaseModel, Field
+from contextlib import asynccontextmanager
+from app.database import create_db_and_tables
+from app.models import Train
 
-app = FastAPI(title="RailConnect API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_db_and_tables()
+    yield
+
+
+app = FastAPI(
+    title="RailConnect API",
+    description="Railway Booking Backend",
+    version="1.0.0",
+    lifespan=lifespan
+)
+
 
 
 # Temporary fictional train data
@@ -124,3 +143,41 @@ def create_train(train: TrainCreate):
     trains[train.train_number] = train.model_dump()
 
     return trains[train.train_number]
+
+# Add a train (Temporary Dictionary API)
+@app.post(
+    "/trains",
+    response_model=TrainResponse,
+    status_code=status.HTTP_201_CREATED
+)
+def create_train(train: TrainCreate):
+
+    if train.train_number in trains:
+        raise HTTPException(
+            status_code=409,
+            detail="Train already exists"
+        )
+
+    trains[train.train_number] = train.model_dump()
+
+    return trains[train.train_number]
+
+
+# Add a train (SQLite Database API)
+@app.post(
+    "/db/trains",
+    response_model=TrainResponse,
+    status_code=status.HTTP_201_CREATED
+)
+def create_train_in_database(
+    train: TrainCreate,
+    session: Session = Depends(get_session)
+):
+    db_train = Train(**train.model_dump())
+
+    session.add(db_train)
+    session.commit()
+    session.refresh(db_train)
+
+    return db_train
+

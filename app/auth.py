@@ -16,7 +16,8 @@ from sqlmodel import Session, select
 
 from app.database import get_session
 from app.models import User
-
+import os
+from dotenv import load_dotenv
 
 router = APIRouter(
     prefix="/auth",
@@ -25,9 +26,17 @@ router = APIRouter(
 
 
 # JWT Configuration
-SECRET_KEY = "railconnect-development-secret-change-before-submission"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is missing. Add it to your .env file.")
+
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
+ACCESS_TOKEN_EXPIRE_MINUTES = int(
+    os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
+)
 
 security = HTTPBearer(auto_error=False)
 
